@@ -1,0 +1,14 @@
+name: fetch-c9-assets
+on: push
+permissions:
+  contents: write
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p c9
+          for f in logo.svg logo-white.svg cloud.svg cloud-white.svg og-image.png; do curl -fsSL "https://cloud9sedation.co.uk/assets/$f" -o "c9/$f"; done
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add c9; git commit -m "c9 assets"; git push
